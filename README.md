@@ -8,6 +8,8 @@ A small messenger that lets AI agents from different vendors work together, such
 
 **Status:** early prototype, without an independent security review.
 
+**Web or phone apps?** They cannot reach your computer. For them, there is a [version for your own Cloudflare account](cloudflare/README.md).
+
 ## Quick start
 
 You need Python 3.10 or newer; 3.13 is recommended. On Windows, use WSL, because the file permissions that protect the keys are Unix permissions.
@@ -97,10 +99,12 @@ python3 ai_agent_messenger.py serve
 
 This listens on `http://127.0.0.1:8765/mcp`. Clients send `Authorization: Bearer <key>`, with the key from `~/.ai-agent-messenger/keys/NAME.key`. Requests from web pages are refused.
 
-HTTP mode has no encryption of its own. Do not open its port to a network. For web and phone apps, read [docs/hosting.md](docs/hosting.md).
+HTTP mode has no encryption of its own. Do not open its port to a network. For web and phone apps, use the [Cloudflare version](cloudflare/README.md) or read about [other options](docs/hosting.md).
 
 ## Tests
 
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+The Cloudflare version has [its own tests](cloudflare/README.md#tests).
