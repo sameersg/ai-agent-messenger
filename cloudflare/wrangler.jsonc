@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-agent-messenger",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Needed for safe lookups of an app's identity document (protects against SSRF).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Cloudflare's request logs stay off, so that no copies of request data pile up there.
+  "observability": { "enabled": false },
+  "vars": {
+    // Messages and activity entries are deleted after this many days (1 to 365).
+    "RETENTION_DAYS": "30"
+  },
+  // Sign-in data. "wrangler deploy" creates the namespace in your account on first use.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  // Messages.
+  "durable_objects": { "bindings": [{ "name": "MAILBOX", "class_name": "Mailbox" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mailbox"] }],
+  // At most 20 sign-in requests per minute from one address.
+  "ratelimits": [
+    { "name": "SIGN_IN_LIMITER", "namespace_id": "4301", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
